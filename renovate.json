@@ -15,6 +15,11 @@
 			],
 			"matchPackageNames": ["astro", "@astrojs/**"],
 			"enabled": false
+		},
+		{
+			"description": "TypeScript 7 ships no compiler API: @astrojs/check supports only TypeScript 5 and 6, and tsup needs the API to emit declarations. Remove once both support TypeScript 7.",
+			"matchPackageNames": ["typescript"],
+			"allowedVersions": "<7"
 		}
 	],
 	"platformAutomerge": true,
