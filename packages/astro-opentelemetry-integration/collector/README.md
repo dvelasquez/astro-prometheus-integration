@@ -5,16 +5,19 @@ Run a simple test OTEL collector locally, [based on this documentation.](https:/
 ## Quick Start with Docker Compose (Recommended)
 
 **Start everything with one command:**
+
 ```bash
 docker-compose up -d
 ```
 
 **Stop everything:**
+
 ```bash
 docker-compose down
 ```
 
 **View logs:**
+
 ```bash
 docker-compose logs -f
 ```

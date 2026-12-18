@@ -183,6 +183,7 @@ export default defineConfig({
 **Default Behavior:** When `histogramBuckets` is not provided, the integration uses @prometheus-io/client's default buckets: `[0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10]` seconds.
 
 **Why Customize Buckets?** The default buckets start at 5ms (`0.005` seconds), which may be too granular for server-side HTTP metrics. Customizing buckets allows you to:
+
 - Optimize for your application's typical latency ranges
 - Reduce memory overhead by using fewer, more relevant buckets
 - Improve query performance in Prometheus by having fewer bucket series
