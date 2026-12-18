@@ -8,11 +8,12 @@
 			"automergeType": "branch"
 		},
 		{
-			"description": "Pinned prometheus compatibility playgrounds are frozen — bump manually on major Astro upgrades only",
+			"description": "Pinned prometheus compatibility playgrounds keep their Astro stack frozen — bump manually on major Astro upgrades only. Tooling such as Playwright keeps updating so CI runners stay supported.",
 			"matchFileNames": [
 				"playgrounds/prometheus-astro5/package.json",
 				"playgrounds/prometheus-astro6/package.json"
 			],
+			"matchPackageNames": ["astro", "@astrojs/**"],
 			"enabled": false
 		}
 	],
