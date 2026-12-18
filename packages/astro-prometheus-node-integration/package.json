@@ -54,7 +54,7 @@
 		"@prometheus-io/client": "0.16.1",
 		"parse-prometheus-text-format": "1.1.1",
 		"tsup": "9.0.0",
-		"vitest": "5.1.0"
+		"vitest": "5.1.2"
 	},
 	"repository": {
 		"type": "git",
