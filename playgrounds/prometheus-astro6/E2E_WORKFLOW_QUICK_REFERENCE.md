@@ -8,6 +8,7 @@ npm run test:e2e:build
 ```
 
 This command:
+
 1. ✅ Builds `astro-prometheus-node-integration` package
 2. ✅ Builds playground application
 3. ✅ Starts preview server

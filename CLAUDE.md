@@ -97,6 +97,7 @@ The prometheus playground's `dev` script uses `nodemon` to watch the package `di
 ### Release management
 
 Changesets is used for versioning and publishing:
+
 ```bash
 pnpm changeset          # create a changeset
 pnpm ci:version         # bump versions
