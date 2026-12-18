@@ -67,11 +67,11 @@ The integration is a plain Astro factory in `src/integration.ts` (Zod-validated 
 
 1. Injects options into the Vite build as `__PROMETHEUS_OPTIONS__` (a build-time constant read at runtime via `src/config/accessors.ts`).
 2. Registers two Astro middlewares (both run server-side, `order: "pre"`):
-   - `src/middleware/prometheus-middleware.ts` — tracks inbound HTTP metrics (counter + two histograms) using `prom-client`.
+   - `src/middleware/prometheus-middleware.ts` — tracks inbound HTTP metrics (counter + two histograms) using `@prometheus-io/client`.
    - `src/middleware/outbound-metrics.ts` — optionally initializes a `PerformanceObserver` (`src/outbound/observer.ts`) to capture outbound fetch/HTTP timings via Node.js resource performance entries.
 3. Injects a `/metrics` route (`src/routes/metrics.ts`) **or**, if `standaloneMetrics.enabled`, starts a separate Node.js HTTP server (`src/routes/standalone-metrics-server.ts`).
 
-**Metrics are stored per `prom-client` Registry** in module-level Maps (`src/metrics/index.ts`). This avoids duplicate-metric errors and supports isolated registries in tests. The middleware lazily initializes the registry/metrics on the first request (`metricsCache` Map in prometheus-middleware).
+**Metrics are stored per `@prometheus-io/client` Registry** in module-level Maps (`src/metrics/index.ts`). This avoids duplicate-metric errors and supports isolated registries in tests. The middleware lazily initializes the registry/metrics on the first request (`metricsCache` Map in prometheus-middleware).
 
 **Outbound tracking** uses Node.js `PerformanceObserver` on `"resource"` entry type (Undici/fetch). It deduplicates entries with a TTL cache (`processedEntries` Map) and runs user-provided `shouldObserve` / label functions safely via `safeInvoke`.
 

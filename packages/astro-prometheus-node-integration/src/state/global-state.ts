@@ -7,16 +7,19 @@
 import type { PerformanceObserver } from "node:perf_hooks";
 import type client from "@prometheus-io/client";
 
+export type InboundLabel = "method" | "path" | "status";
+export type OutboundLabel = "method" | "host" | "status" | "endpoint" | "app";
+
 export interface InboundMetrics {
-	httpRequestsTotal: client.Counter;
-	httpRequestDuration: client.Histogram;
-	httpServerDurationSeconds: client.Histogram;
+	httpRequestsTotal: client.Counter<InboundLabel>;
+	httpRequestDuration: client.Histogram<InboundLabel>;
+	httpServerDurationSeconds: client.Histogram<InboundLabel>;
 }
 
 export interface OutboundMetrics {
-	httpResponsesTotal: client.Counter;
-	httpResponseDuration: client.Histogram;
-	httpResponseErrorTotal: client.Counter;
+	httpResponsesTotal: client.Counter<OutboundLabel>;
+	httpResponseDuration: client.Histogram<OutboundLabel>;
+	httpResponseErrorTotal: client.Counter<OutboundLabel | "error_reason">;
 }
 
 interface GlobalState {

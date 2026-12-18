@@ -19,11 +19,11 @@ An [Astro integration](https://docs.astro.build/en/guides/integrations-guide/) t
 
 ## Compatibility
 
-| Package version | Astro | `@astrojs/node` | Prometheus client | Node.js |
-| --- | --- | --- | --- | --- |
-| 3.x | `^5.0.0` \| `^6.0.0` \| `^7.0.0` | `^9.0.0` \| `^10.0.0` \| `^11.0.0` | `@prometheus-io/client@^0.16.1` (peer) | `^22 \| ^24 \| >=26` |
-| `2.x      `        | `^5.0.0` \| `^6.0.0` \| `^7.0.0` | `^9.0.0` \| `^10.0.0` \| `^11.0.0` | `prom-client@^15.0.0` (peer)           | `>= 22` |
-| `1.3.0` – `1.5.x` | `^5.0.0` \| `^6.0.0` \| `^7.0.0` | `^9.0.0` \| `^10.0.0` \| `^11.0.0` | `prom-client@15.x` (direct dependency) | `>= 22` |
+| Package version   | Astro                            | `@astrojs/node`                    | Prometheus client                      | Node.js              |
+| ----------------- | -------------------------------- | ---------------------------------- | -------------------------------------- | -------------------- |
+| `3.x`             | `^5.0.0` \| `^6.0.0` \| `^7.0.0` | `^9.0.0` \| `^10.0.0` \| `^11.0.0` | `@prometheus-io/client@^0.16.1` (peer) | `^22 \| ^24 \| >=26` |
+| `2.x`             | `^5.0.0` \| `^6.0.0` \| `^7.0.0` | `^9.0.0` \| `^10.0.0` \| `^11.0.0` | `prom-client@^15.0.0` (peer)           | `>= 22`              |
+| `1.3.0` – `1.5.x` | `^5.0.0` \| `^6.0.0` \| `^7.0.0` | `^9.0.0` \| `^10.0.0` \| `^11.0.0` | `prom-client@15.x` (direct dependency) | `>= 22`              |
 
 See the [migration guide](./MIGRATION.md) for upgrade instructions.
 
@@ -158,14 +158,14 @@ export default defineConfig({
 
 ## Configuration Options
 
-| Option                        | Type    | Default                          | Description                                                                                                                                                            |
-| ----------------------------- | ------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `enabled`                     | boolean | `true`                           | Enable or disable the integration. Useful for disabling in development.                                                                                                |
-| `metricsUrl`                  | string  | `/metrics`                       | The URL path where metrics are exposed.                                                                                                                                |
-| `registerContentType`         | string  | `PROMETHEUS`                     | Content type for the metrics endpoint. Use `PROMETHEUS` or `OPENMETRICS`.                                                                                              |
-| `collectDefaultMetricsConfig` | object  | `{}`                             | Configuration for [@prometheus-io/client collectDefaultMetrics](https://github.com/prometheus/client_js#collectdefaultmetricsconfig). Supports `prefix`, `labels`, etc.            |
-| `standaloneMetrics`           | object  | `{ enabled: false, port: 7080 }` | Expose metrics on a standalone HTTP server. If enabled, disables the default Astro route and starts a Node.js server on the specified port.                            |
-| `outboundRequests`            | object  | _disabled_                       | Track outbound HTTP/fetch calls made by the Node process. Enable to collect latency, totals, and error counts for external requests.                                   |
+| Option                        | Type    | Default                          | Description                                                                                                                                                                      |
+| ----------------------------- | ------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `enabled`                     | boolean | `true`                           | Enable or disable the integration. Useful for disabling in development.                                                                                                          |
+| `metricsUrl`                  | string  | `/metrics`                       | The URL path where metrics are exposed.                                                                                                                                          |
+| `registerContentType`         | string  | `PROMETHEUS`                     | Content type for the metrics endpoint. Use `PROMETHEUS` or `OPENMETRICS`.                                                                                                        |
+| `collectDefaultMetricsConfig` | object  | `{}`                             | Configuration for [@prometheus-io/client collectDefaultMetrics](https://github.com/prometheus/client_js#collectdefaultmetricsconfig). Supports `prefix`, `labels`, etc.          |
+| `standaloneMetrics`           | object  | `{ enabled: false, port: 7080 }` | Expose metrics on a standalone HTTP server. If enabled, disables the default Astro route and starts a Node.js server on the specified port.                                      |
+| `outboundRequests`            | object  | _disabled_                       | Track outbound HTTP/fetch calls made by the Node process. Enable to collect latency, totals, and error counts for external requests.                                             |
 | `histogramBuckets`            | object  | _not set_                        | Custom histogram buckets for inbound and outbound metrics. If not provided, @prometheus-io/client defaults `[0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10]` are used. |
 
 ### `collectDefaultMetricsConfig` fields
@@ -326,11 +326,11 @@ The optimized method is particularly beneficial for:
 
 When `outboundRequests.enabled` is `true`, the integration registers three additional metrics that mirror the counter/histogram set many teams already use when wrapping Undici:
 
-| Metric Name                      | Type      | Labels (`method`, `host`, `status`, `endpoint`, `app`) | Description                                                                                                                                                |
-| -------------------------------- | --------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `http_responses_total`           | Counter   | Yes                                                    | Total number of outbound HTTP responses observed.                                                                                                          |
+| Metric Name                      | Type      | Labels (`method`, `host`, `status`, `endpoint`, `app`) | Description                                                                                                                                                          |
+| -------------------------------- | --------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `http_responses_total`           | Counter   | Yes                                                    | Total number of outbound HTTP responses observed.                                                                                                                    |
 | `http_response_duration_seconds` | Histogram | Yes                                                    | Duration (seconds) from request start until the response completes. Buckets use `histogramBuckets.outbound` if configured, otherwise @prometheus-io/client defaults. |
-| `http_response_error_total`      | Counter   | Yes + `error_reason`                                   | Total number of outbound responses that failed (status ≥ 400 or network error).                                                                            |
+| `http_response_error_total`      | Counter   | Yes + `error_reason`                                   | Total number of outbound responses that failed (status ≥ 400 or network error).                                                                                      |
 
 All three metrics share a cached registry entry, respect global prefixes, and automatically deduplicate performance entries emitted by Node.js/Undici.
 
