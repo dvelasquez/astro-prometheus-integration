@@ -1,4 +1,4 @@
-# Migrating to v3
+# Migration guide: v2 → v3
 
 Version 3 requires `@prometheus-io/client@^0.16.1` as a peer dependency. The client supports Node.js 22, 24, and 26 or later.
 
