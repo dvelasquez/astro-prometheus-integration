@@ -117,6 +117,7 @@ The e2e tests now use a **production-like workflow**:
 4. **Run E2E Tests** - Tests against production-like environment
 
 This approach provides:
+
 - ✅ **Production-like testing** environment
 - ✅ **Real build validation** before testing
 - ✅ **Integration verification** in built packages

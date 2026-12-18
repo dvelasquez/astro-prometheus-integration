@@ -28,6 +28,7 @@ An [Astro integration](https://docs.astro.build/en/guides/integrations-guide/) t
 ### Future Support
 
 Future versions of this integration will add support for:
+
 - **Deno adapter**: Full OpenTelemetry support for Deno-based Astro applications
 - **Serverless environments**: Optimized telemetry collection for serverless deployments
 
@@ -85,6 +86,7 @@ OTEL_EXPORTER_OTLP_ENDPOINT="http://your-collector.example.com:4317" node ./dist
 ```
 
 or in your package.json
+
 ```json
 "scripts": {
   "dev": "OTEL_EXPORTER_OTLP_ENDPOINT=\"http://your-collector.example.com:4317\" astro dev",
@@ -173,6 +175,7 @@ When you set up the integration with an empty configuration (`otelIntegration()`
 ```
 
 This means:
+
 - **Metrics**: Disabled by default (no metrics collection)
 - **Traces**: Enabled with console output (visible in your terminal)
 - **Service Info**: Uses generic service name and version
@@ -346,6 +349,7 @@ otelIntegration({
 ```
 
 **Environment variables:**
+
 ```bash
 export OTEL_EXPORTER_OTLP_PROTOCOL="http/protobuf"
 export OTEL_EXPORTER_OTLP_ENDPOINT="http://localhost:4318"
@@ -366,6 +370,7 @@ otelIntegration({
 ```
 
 **Environment variables:**
+
 ```bash
 export OTEL_EXPORTER_OTLP_PROTOCOL="grpc"
 export OTEL_EXPORTER_OTLP_ENDPOINT="http://localhost:4317"
@@ -386,6 +391,7 @@ otelIntegration({
 ```
 
 **Environment variables:**
+
 ```bash
 export OTEL_EXPORTER_OTLP_PROTOCOL="http/protobuf"
 export OTEL_EXPORTER_OTLP_ENDPOINT="https://api.honeycomb.io:443"
@@ -448,6 +454,7 @@ This provides deep observability into your application's behavior without additi
 ### Development Mode
 
 In development (`astro dev`), the integration:
+
 - Automatically imports the OpenTelemetry SDK
 - Uses console exporter for traces by default
 - Provides detailed logging for debugging
@@ -455,6 +462,7 @@ In development (`astro dev`), the integration:
 ### Production Mode
 
 In production (`astro build`), the integration:
+
 - Prepends the OpenTelemetry SDK to your built application
 - Uses configured exporters for telemetry export
 - Optimizes for performance and minimal overhead
@@ -464,6 +472,7 @@ In production (`astro build`), the integration:
 ## Contributing
 
 This project is a monorepo:
+
 - `playgrounds/`: Example Astro apps for testing the integration
 - `packages/astro-opentelemetry-integration/`: The integration source code
 
