@@ -1,4 +1,5 @@
-import type { Histogram } from "prom-client";
+import type { Histogram } from "@prometheus-io/client";
+import type { InboundLabel } from "../state/global-state.js";
 
 export interface TimingLabels {
 	[key: string]: string | number;
@@ -10,14 +11,14 @@ export interface TimingLabels {
 export interface TimingOptions {
 	start: [number, number]; // process.hrtime() result
 	labels: TimingLabels;
-	histogram: Histogram;
+	histogram: Histogram<InboundLabel>;
 }
 
 interface MeasureTTLBParams {
 	response: Response;
 	start: [number, number];
 	labels: TimingLabels;
-	histogram: Histogram;
+	histogram: Histogram<InboundLabel>;
 	useOptimized: boolean;
 }
 

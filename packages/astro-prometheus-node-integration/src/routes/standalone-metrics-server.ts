@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import type { Registry } from "prom-client";
+import type { Registry } from "@prometheus-io/client";
 
 interface StandaloneMetricsServerOptions {
 	register: Registry;

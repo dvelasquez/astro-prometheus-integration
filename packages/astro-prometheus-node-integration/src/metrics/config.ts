@@ -1,10 +1,10 @@
+import type { DefaultMetricsCollectorConfiguration } from "@prometheus-io/client";
 import { z } from "astro/zod";
-import type { DefaultMetricsCollectorConfiguration } from "prom-client";
 
 // Zod schema and config types for Prometheus metrics configuration
 
 /**
- * Zod schema for prom-client's DefaultMetricsCollectorConfiguration.
+ * Zod schema for @prometheus-io/client's DefaultMetricsCollectorConfiguration.
  * Only includes commonly used options for simplicity. Extend as needed.
  */
 export const metricsConfigSchema = z.object({
@@ -22,7 +22,7 @@ export const metricsConfigSchema = z.object({
 		.number()
 		.optional()
 		.describe("The precision for the event loop monitoring."),
-	// Add more fields as needed from prom-client's config
+	// Add more fields as needed from @prometheus-io/client's config
 });
 
 // Export the inferred type that properly handles optional properties
@@ -37,5 +37,5 @@ export type MetricsConfigWithUndefined = {
 	eventLoopMonitoringPrecision?: number | undefined;
 };
 
-// For reference, also export the prom-client type
+// For reference, also export the @prometheus-io/client type
 export type { DefaultMetricsCollectorConfiguration };

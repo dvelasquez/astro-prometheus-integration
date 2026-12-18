@@ -1,5 +1,5 @@
 import { PerformanceObserver } from "node:perf_hooks";
-import client from "prom-client";
+import client from "@prometheus-io/client";
 import {
 	getOutboundConfig,
 	getPrometheusOptions,

@@ -1,6 +1,6 @@
+import { Registry } from "@prometheus-io/client";
 // @ts-expect-error: No types for parse-prometheus-text-format
 import parsePrometheusTextFormat from "parse-prometheus-text-format";
-import { Registry } from "prom-client";
 import { beforeEach, describe, expect, it } from "vitest";
 import {
 	createMetricsForRegistry,
@@ -187,10 +187,10 @@ describe("initRegistry", () => {
 		expect(metricsText).not.toContain("http_requests_total");
 	});
 
-	it("uses prom-client default buckets when buckets are not provided", async () => {
+	it("uses @prometheus-io/client default buckets when buckets are not provided", async () => {
 		const testMetrics = createMetricsForRegistry({ register: registry });
 
-		// When buckets are not provided, prom-client uses its defaults
+		// When buckets are not provided, @prometheus-io/client uses its defaults
 		// The histogram should still work, but we can't directly check the buckets
 		// Instead, we verify the histogram works correctly
 		testMetrics.httpRequestDuration.observe(
@@ -230,12 +230,12 @@ describe("initRegistry", () => {
 		expect(metricsText).toContain("http_server_duration_seconds_count");
 	});
 
-	it("uses prom-client default buckets when buckets are not provided for outbound metrics", async () => {
+	it("uses @prometheus-io/client default buckets when buckets are not provided for outbound metrics", async () => {
 		const testMetrics = createOutboundMetricsForRegistry({
 			register: registry,
 		});
 
-		// When buckets are not provided, prom-client uses its defaults
+		// When buckets are not provided, @prometheus-io/client uses its defaults
 		testMetrics.httpResponseDuration.observe(
 			{
 				method: "GET",

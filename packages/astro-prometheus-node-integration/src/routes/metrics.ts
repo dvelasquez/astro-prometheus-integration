@@ -1,5 +1,5 @@
+import client from "@prometheus-io/client";
 import type { APIRoute } from "astro";
-import client from "prom-client";
 
 export const prerender = false;
 

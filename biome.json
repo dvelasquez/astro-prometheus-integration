@@ -26,6 +26,7 @@
 		"includes": [
 			"**",
 			"!**/dist",
+			"!**/.changeset",
 			"!**/.astro",
 			"!**/playwright-report",
 			"!**/test-results"

@@ -1,4 +1,4 @@
-import { Registry } from "prom-client";
+import { Registry } from "@prometheus-io/client";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { clearRegistryMetrics } from "../metrics/index.js";
 import { createPrometheusMiddleware } from "./prometheus-middleware.js";
@@ -67,7 +67,7 @@ describe("createPrometheusMiddleware integration", () => {
 
 	it("includes custom metrics if present", async () => {
 		// Add a custom metric to the registry after initRegistry
-		const { Counter } = await import("prom-client");
+		const { Counter } = await import("@prometheus-io/client");
 		const customCounter = new Counter({
 			name: "custom_metric_total",
 			help: "A custom metric",

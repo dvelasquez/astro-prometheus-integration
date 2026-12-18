@@ -19,17 +19,18 @@ An [Astro integration](https://docs.astro.build/en/guides/integrations-guide/) t
 
 ## Compatibility
 
-| Package version   | Astro                            | `@astrojs/node`                    | `prom-client`              | Node.js |
-| ----------------- | -------------------------------- | ---------------------------------- | -------------------------- | ------- |
-| `>= 2.0.0`        | `^5.0.0` \| `^6.0.0` \| `^7.0.0` | `^9.0.0` \| `^10.0.0` \| `^11.0.0` | `^15.0.0` (peer)           | `>= 22` |
-| `1.3.0` – `1.5.x` | `^5.0.0` \| `^6.0.0` \| `^7.0.0` | `^9.0.0` \| `^10.0.0` \| `^11.0.0` | `15.x` (direct dependency) | `>= 22` |
+| Package version   | Astro                            | `@astrojs/node`                    | Prometheus client                      | Node.js              |
+| ----------------- | -------------------------------- | ---------------------------------- | -------------------------------------- | -------------------- |
+| `3.x`             | `^5.0.0` \| `^6.0.0` \| `^7.0.0` | `^9.0.0` \| `^10.0.0` \| `^11.0.0` | `@prometheus-io/client@^0.16.1` (peer) | `^22 \| ^24 \| >=26` |
+| `2.x`             | `^5.0.0` \| `^6.0.0` \| `^7.0.0` | `^9.0.0` \| `^10.0.0` \| `^11.0.0` | `prom-client@^15.0.0` (peer)           | `>= 22`              |
+| `1.3.0` – `1.5.x` | `^5.0.0` \| `^6.0.0` \| `^7.0.0` | `^9.0.0` \| `^10.0.0` \| `^11.0.0` | `prom-client@15.x` (direct dependency) | `>= 22`              |
 
-Upgrading from v1? See the [Migration guide (v1 → v2)](./MIGRATION.md).
+See the [migration guide](./MIGRATION.md) for upgrade instructions.
 
 ## Requirements
 
 - This integration requires the `@astrojs/node` adapter. Prometheus metrics require a persistent Node.js server process to aggregate and expose metrics.
-- `prom-client` is a **peer dependency**. Your app must install it so the integration, your application, and any other libraries share a single `prom-client` instance. `astro add` installs non-optional peers automatically.
+- `@prometheus-io/client` is a **peer dependency**. Your app must install it so the integration, your application, and any other libraries share a single `@prometheus-io/client` instance. `astro add` installs non-optional peers automatically.
 - **Not supported:** Serverless adapters (such as Vercel, Netlify, Cloudflare, etc.) are not compatible with this integration. In serverless environments, each request runs in isolation, so metrics cannot be aggregated across requests.
 
 > **Note:** If you deploy to a serverless platform, metrics will not be accurate or useful, as each request is handled by a separate, stateless server instance.
@@ -40,7 +41,7 @@ Upgrading from v1? See the [Migration guide (v1 → v2)](./MIGRATION.md).
 
 ### Automatic (Recommended)
 
-`astro add` installs the integration, the adapter, and non-optional peer dependencies (including `prom-client`):
+`astro add` installs the integration, the adapter, and non-optional peer dependencies (including `@prometheus-io/client`):
 
 ```bash
 pnpm astro add astro-prometheus-node-integration @astrojs/node
@@ -52,14 +53,14 @@ yarn astro add astro-prometheus-node-integration @astrojs/node
 
 ### Manual
 
-1. Install the packages (include `prom-client` so your app owns the shared instance):
+1. Install the packages (include `@prometheus-io/client` so your app owns the shared instance):
 
 ```bash
-pnpm add astro-prometheus-node-integration @astrojs/node prom-client
+pnpm add astro-prometheus-node-integration @astrojs/node @prometheus-io/client
 # or
-npm install astro-prometheus-node-integration @astrojs/node prom-client
+npm install astro-prometheus-node-integration @astrojs/node @prometheus-io/client
 # or
-yarn add astro-prometheus-node-integration @astrojs/node prom-client
+yarn add astro-prometheus-node-integration @astrojs/node @prometheus-io/client
 ```
 
 2. Add the integration as the first one to your `astro.config.mjs` or `astro.config.mts`:
@@ -77,13 +78,13 @@ export default defineConfig({
 });
 ```
 
-### Single `prom-client` instance
+### Single `@prometheus-io/client` instance
 
-`prom-client` keeps process-wide state (default registry, cluster aggregation via `AggregatorRegistry`). Multiple physical copies of the package break that — especially with pnpm and Node.js `cluster`, where workers and the primary must share the same module instance.
+`@prometheus-io/client` keeps process-wide state (default registry, cluster aggregation via `AggregatorRegistry`). Multiple physical copies of the package break that — especially with pnpm and Node.js `cluster`, where workers and the primary must share the same module instance.
 
-Keep one `prom-client` in your app dependencies, and avoid nested duplicates (for example with `pnpm.overrides` if another library pulls in its own copy).
+Keep one `@prometheus-io/client` in your app dependencies, and avoid nested duplicates (for example with `pnpm.overrides` if another library pulls in its own copy).
 
-If your Astro SSR bundle embeds `prom-client`, mark it external so Node resolves the app-owned copy:
+If your Astro SSR bundle embeds `@prometheus-io/client`, mark it external so Node resolves the app-owned copy:
 
 ```js
 import { defineConfig } from "astro/config";
@@ -95,7 +96,7 @@ export default defineConfig({
 	adapter: node({ mode: "standalone" }),
 	vite: {
 		ssr: {
-			external: ["prom-client"],
+			external: ["@prometheus-io/client"],
 		},
 	},
 });
@@ -157,15 +158,15 @@ export default defineConfig({
 
 ## Configuration Options
 
-| Option                        | Type    | Default                          | Description                                                                                                                                                            |
-| ----------------------------- | ------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `enabled`                     | boolean | `true`                           | Enable or disable the integration. Useful for disabling in development.                                                                                                |
-| `metricsUrl`                  | string  | `/metrics`                       | The URL path where metrics are exposed.                                                                                                                                |
-| `registerContentType`         | string  | `PROMETHEUS`                     | Content type for the metrics endpoint. Use `PROMETHEUS` or `OPENMETRICS`.                                                                                              |
-| `collectDefaultMetricsConfig` | object  | `{}`                             | Configuration for [prom-client collectDefaultMetrics](https://github.com/siimon/prom-client#collectdefaultmetricsconfig). Supports `prefix`, `labels`, etc.            |
-| `standaloneMetrics`           | object  | `{ enabled: false, port: 7080 }` | Expose metrics on a standalone HTTP server. If enabled, disables the default Astro route and starts a Node.js server on the specified port.                            |
-| `outboundRequests`            | object  | _disabled_                       | Track outbound HTTP/fetch calls made by the Node process. Enable to collect latency, totals, and error counts for external requests.                                   |
-| `histogramBuckets`            | object  | _not set_                        | Custom histogram buckets for inbound and outbound metrics. If not provided, prom-client defaults `[0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10]` are used. |
+| Option                        | Type    | Default                          | Description                                                                                                                                                                      |
+| ----------------------------- | ------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `enabled`                     | boolean | `true`                           | Enable or disable the integration. Useful for disabling in development.                                                                                                          |
+| `metricsUrl`                  | string  | `/metrics`                       | The URL path where metrics are exposed.                                                                                                                                          |
+| `registerContentType`         | string  | `PROMETHEUS`                     | Content type for the metrics endpoint. Use `PROMETHEUS` or `OPENMETRICS`.                                                                                                        |
+| `collectDefaultMetricsConfig` | object  | `{}`                             | Configuration for [@prometheus-io/client collectDefaultMetrics](https://github.com/prometheus/client_js#collectdefaultmetricsconfig). Supports `prefix`, `labels`, etc.          |
+| `standaloneMetrics`           | object  | `{ enabled: false, port: 7080 }` | Expose metrics on a standalone HTTP server. If enabled, disables the default Astro route and starts a Node.js server on the specified port.                                      |
+| `outboundRequests`            | object  | _disabled_                       | Track outbound HTTP/fetch calls made by the Node process. Enable to collect latency, totals, and error counts for external requests.                                             |
+| `histogramBuckets`            | object  | _not set_                        | Custom histogram buckets for inbound and outbound metrics. If not provided, @prometheus-io/client defaults `[0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10]` are used. |
 
 ### `collectDefaultMetricsConfig` fields
 
@@ -179,7 +180,7 @@ export default defineConfig({
 - `inbound` (number[]): Custom bucket boundaries for inbound HTTP metrics (`http_request_duration_seconds` and `http_server_duration_seconds`). Values are in seconds.
 - `outbound` (number[]): Custom bucket boundaries for outbound HTTP metrics (`http_response_duration_seconds`). Values are in seconds.
 
-**Default Behavior:** When `histogramBuckets` is not provided, the integration uses prom-client's default buckets: `[0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10]` seconds.
+**Default Behavior:** When `histogramBuckets` is not provided, the integration uses @prometheus-io/client's default buckets: `[0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10]` seconds.
 
 **Why Customize Buckets?** The default buckets start at 5ms (`0.005` seconds), which may be too granular for server-side HTTP metrics. Customizing buckets allows you to:
 - Optimize for your application's typical latency ranges
@@ -286,13 +287,13 @@ The integration provides the following Prometheus metrics:
   - **Type:** Histogram
   - **Labels:** `method`, `path`, `status`
   - **Description:** Measures the time taken to process a request on the server, including middleware and Astro frontmatter, until the response is ready to send or stream.
-  - **Buckets:** Uses `histogramBuckets.inbound` if configured, otherwise prom-client defaults.
+  - **Buckets:** Uses `histogramBuckets.inbound` if configured, otherwise @prometheus-io/client defaults.
 
 - **`http_server_duration_seconds`**
   - **Type:** Histogram
   - **Labels:** `method`, `path`, `status`
   - **Description:** Measures the total time from request start to the last byte sent to the client (TTLB).
-  - **Buckets:** Uses `histogramBuckets.inbound` if configured, otherwise prom-client defaults.
+  - **Buckets:** Uses `histogramBuckets.inbound` if configured, otherwise @prometheus-io/client defaults.
 
 All metrics can be prefixed and labeled globally using the `collectDefaultMetricsConfig` option.
 
@@ -325,11 +326,11 @@ The optimized method is particularly beneficial for:
 
 When `outboundRequests.enabled` is `true`, the integration registers three additional metrics that mirror the counter/histogram set many teams already use when wrapping Undici:
 
-| Metric Name                      | Type      | Labels (`method`, `host`, `status`, `endpoint`, `app`) | Description                                                                                                                                                |
-| -------------------------------- | --------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `http_responses_total`           | Counter   | Yes                                                    | Total number of outbound HTTP responses observed.                                                                                                          |
-| `http_response_duration_seconds` | Histogram | Yes                                                    | Duration (seconds) from request start until the response completes. Buckets use `histogramBuckets.outbound` if configured, otherwise prom-client defaults. |
-| `http_response_error_total`      | Counter   | Yes + `error_reason`                                   | Total number of outbound responses that failed (status ≥ 400 or network error).                                                                            |
+| Metric Name                      | Type      | Labels (`method`, `host`, `status`, `endpoint`, `app`) | Description                                                                                                                                                          |
+| -------------------------------- | --------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `http_responses_total`           | Counter   | Yes                                                    | Total number of outbound HTTP responses observed.                                                                                                                    |
+| `http_response_duration_seconds` | Histogram | Yes                                                    | Duration (seconds) from request start until the response completes. Buckets use `histogramBuckets.outbound` if configured, otherwise @prometheus-io/client defaults. |
+| `http_response_error_total`      | Counter   | Yes + `error_reason`                                   | Total number of outbound responses that failed (status ≥ 400 or network error).                                                                                      |
 
 All three metrics share a cached registry entry, respect global prefixes, and automatically deduplicate performance entries emitted by Node.js/Undici.
 
@@ -419,4 +420,4 @@ pnpm playground:dev
 ## Acknowledgements
 
 - Built with [astro-integration-template](https://github.com/florian-lefebvre/astro-integration-template).
-- Uses [prom-client](https://github.com/siimon/prom-client) for metrics collection.
+- Uses [@prometheus-io/client](https://github.com/prometheus/client_js) for metrics collection.

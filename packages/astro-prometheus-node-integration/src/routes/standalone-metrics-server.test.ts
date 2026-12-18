@@ -1,5 +1,5 @@
 import http from "node:http";
-import { Counter, Registry } from "prom-client";
+import { Counter, Registry } from "@prometheus-io/client";
 import {
 	afterEach,
 	beforeEach,

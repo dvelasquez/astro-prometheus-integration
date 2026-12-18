@@ -1,8 +1,10 @@
 // Metric registration and initialization for Astro Prometheus Node integration
-import client from "prom-client";
+import client from "@prometheus-io/client";
 import {
 	getGlobalState,
+	type InboundLabel,
 	type InboundMetrics,
+	type OutboundLabel,
 	type OutboundMetrics,
 } from "../state/global-state.js";
 import type { MetricsConfigWithUndefined } from "./config.js";
@@ -17,12 +19,12 @@ export const HTTP_RESPONSE_ERROR_TOTAL = "http_response_error_total";
 // Returns the metric already registered under `name`, or creates it. Guards
 // against "already registered" errors when caches are lost but the registry
 // keeps its metrics (e.g. module re-evaluation on Vite HMR). A same-named
-// metric of another type is not reused: `create` then throws prom-client's
+// metric of another type is not reused: `create` then throws @prometheus-io/client's
 // "already registered" error.
 const getOrCreateMetric = <T extends client.Metric>(
 	register: client.Registry,
 	name: string,
-	type: abstract new (...args: never[]) => T,
+	type: abstract new (...args: never[]) => NoInfer<T>,
 	create: () => T,
 ): T => {
 	const existing = register.getSingleMetric(name);
@@ -61,7 +63,7 @@ const createInboundMetrics = ({
 		httpRequestDurationName,
 		client.Histogram,
 		() =>
-			new client.Histogram({
+			new client.Histogram<InboundLabel>({
 				name: httpRequestDurationName,
 				help: "Duration in seconds of initial server-side request processing, including middleware and Astro frontmatter, measured until the response is ready to send/stream.",
 				labelNames: ["method", "path", "status"],
@@ -76,7 +78,7 @@ const createInboundMetrics = ({
 		httpServerDurationSecondsName,
 		client.Histogram,
 		() =>
-			new client.Histogram({
+			new client.Histogram<InboundLabel>({
 				name: httpServerDurationSecondsName,
 				help: "Full server-side HTTP request duration in seconds, including processing, Astro rendering, and response streaming.",
 				labelNames: ["method", "path", "status"],
@@ -149,7 +151,7 @@ const createOutboundMetrics = ({
 		httpResponseDurationName,
 		client.Histogram,
 		() =>
-			new client.Histogram({
+			new client.Histogram<OutboundLabel>({
 				name: httpResponseDurationName,
 				help: "Duration in seconds of outbound HTTP responses to other services.",
 				labelNames: ["method", "host", "status", "endpoint", "app"],
@@ -226,11 +228,7 @@ const configureRegistryContentType = ({
 	registerContentType: string;
 }) => {
 	if (registerContentType === "OPENMETRICS") {
-		// OpenMetrics is not typed correctly, see https://github.com/siimon/prom-client/issues/653
-		register.setContentType(
-			// biome-ignore lint/suspicious/noExplicitAny: types at prom-client are not up to date
-			client.Registry.OPENMETRICS_CONTENT_TYPE as any,
-		);
+		register.setContentType(client.Registry.OPENMETRICS_CONTENT_TYPE);
 	}
 };
 
