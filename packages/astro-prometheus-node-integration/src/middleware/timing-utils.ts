@@ -1,4 +1,4 @@
-import type { Histogram } from "prom-client";
+import type { Histogram } from "@prometheus-io/client";
 
 export interface TimingLabels {
 	[key: string]: string | number;

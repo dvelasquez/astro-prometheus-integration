@@ -1,7 +1,7 @@
 // Simulates Vite HMR in `astro dev`: Vite inlines the middleware modules and
-// re-evaluates them after an edit, while prom-client (externalized CJS) keeps
+// re-evaluates them after an edit, while @prometheus-io/client (externalized CJS) keeps
 // its global `register` with every metric already registered.
-import client from "prom-client";
+import client from "@prometheus-io/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const createMockContext = (path = "/hmr") => ({

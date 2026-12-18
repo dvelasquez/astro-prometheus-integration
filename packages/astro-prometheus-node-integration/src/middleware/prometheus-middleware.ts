@@ -1,7 +1,8 @@
 // Prometheus metrics middleware for Astro
+
+import client from "@prometheus-io/client";
 import type { APIContext } from "astro";
 import { defineMiddleware } from "astro/middleware";
-import client from "prom-client";
 import { getPrometheusOptions } from "../config/accessors.js";
 import { createMetricsForRegistry, initRegistry } from "../metrics/index.js";
 import { startStandaloneMetricsServer } from "../routes/standalone-metrics-server.js";

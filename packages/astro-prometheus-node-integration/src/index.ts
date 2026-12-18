@@ -1,4 +1,4 @@
-import * as Prometheus from "prom-client";
+import * as Prometheus from "@prometheus-io/client";
 import { integration, integrationSchema } from "./integration.js";
 
 export type {

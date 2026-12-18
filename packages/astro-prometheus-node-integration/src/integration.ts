@@ -59,7 +59,7 @@ export const integrationSchema = z
 			})
 			.optional()
 			.describe(
-				"Custom histogram buckets for inbound and outbound metrics. If not provided, prom-client defaults will be used.",
+				"Custom histogram buckets for inbound and outbound metrics. If not provided, @prometheus-io/client defaults will be used.",
 			),
 	})
 	.default({

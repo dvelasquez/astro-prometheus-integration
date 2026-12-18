@@ -1,6 +1,6 @@
 import type { PerformanceObserverEntryList } from "node:perf_hooks";
+import { Registry } from "@prometheus-io/client";
 import parsePrometheusTextFormat from "parse-prometheus-text-format";
-import { Registry } from "prom-client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { clearRegistryMetrics } from "../metrics/index.js";
 import {

@@ -1,5 +1,5 @@
 // Metric registration and initialization for Astro Prometheus Node integration
-import client from "prom-client";
+import client from "@prometheus-io/client";
 import {
 	getGlobalState,
 	type InboundMetrics,
@@ -17,7 +17,7 @@ export const HTTP_RESPONSE_ERROR_TOTAL = "http_response_error_total";
 // Returns the metric already registered under `name`, or creates it. Guards
 // against "already registered" errors when caches are lost but the registry
 // keeps its metrics (e.g. module re-evaluation on Vite HMR). A same-named
-// metric of another type is not reused: `create` then throws prom-client's
+// metric of another type is not reused: `create` then throws @prometheus-io/client's
 // "already registered" error.
 const getOrCreateMetric = <T extends client.Metric>(
 	register: client.Registry,
@@ -226,11 +226,7 @@ const configureRegistryContentType = ({
 	registerContentType: string;
 }) => {
 	if (registerContentType === "OPENMETRICS") {
-		// OpenMetrics is not typed correctly, see https://github.com/siimon/prom-client/issues/653
-		register.setContentType(
-			// biome-ignore lint/suspicious/noExplicitAny: types at prom-client are not up to date
-			client.Registry.OPENMETRICS_CONTENT_TYPE as any,
-		);
+		register.setContentType(client.Registry.OPENMETRICS_CONTENT_TYPE);
 	}
 };
 

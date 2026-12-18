@@ -1,11 +1,11 @@
 // Process-wide state that must survive module re-evaluation.
 //
 // In `astro dev`, Vite inlines the middleware modules and re-evaluates them on
-// HMR, so module-level caches come back empty. prom-client is externalized and
+// HMR, so module-level caches come back empty. @prometheus-io/client is externalized and
 // keeps its registries, so an empty cache would re-register existing metrics
 // and throw. Keeping the caches on globalThis ties them to the process instead.
 import type { PerformanceObserver } from "node:perf_hooks";
-import type client from "prom-client";
+import type client from "@prometheus-io/client";
 
 export interface InboundMetrics {
 	httpRequestsTotal: client.Counter;
