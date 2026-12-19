@@ -434,7 +434,7 @@ importers:
         version: 0.16.1
       '@tailwindcss/vite':
         specifier: 4.3.1
-        version: 4.3.1(vite@7.3.2(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1))
+        version: 4.3.1(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1))
       astro:
         specifier: 6.4.8
         version: 6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.32.0)(rollup@4.66.0)(supports-color@5.5.0)(yaml@2.9.1)
@@ -461,8 +461,8 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
       vite:
-        specifier: 7.3.2
-        version: 7.3.2(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1)
+        specifier: 7.3.8
+        version: 7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1)
 
 packages:
 
@@ -4763,8 +4763,8 @@ packages:
       yaml:
         optional: true
 
-  vite@7.3.2:
-    resolution: {integrity: sha512-Bby3NOsna2jsjfLVOHKes8sGwgl4TT0E6vvpYgnAYDIF/tie7MRaFthmKuHx1NSXjiTueXH3do80FMQgvEktRg==}
+  vite@7.3.8:
+    resolution: {integrity: sha512-3tTi78MAKhVk9h+YZVXMQ8POmneJuE97QUPAWtJghHzhH7BAyiqQOC2KZh1DWOsu/USB2cRXhznPByaabvYXfw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -7201,12 +7201,12 @@ snapshots:
       tailwindcss: 4.3.1
       vite: 6.4.3(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1)
 
-  '@tailwindcss/vite@4.3.1(vite@7.3.2(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1))':
+  '@tailwindcss/vite@4.3.1(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1))':
     dependencies:
       '@tailwindcss/node': 4.3.1
       '@tailwindcss/oxide': 4.3.1
       tailwindcss: 4.3.1
-      vite: 7.3.2(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1)
+      vite: 7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1)
 
   '@tailwindcss/vite@4.3.5(vite@8.4.4(@types/node@26.6.12)(esbuild@0.27.3)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
@@ -7632,8 +7632,8 @@ snapshots:
       unist-util-visit: 5.1.0
       unstorage: 1.17.6
       vfile: 6.0.3
-      vite: 7.3.2(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1)
-      vitefu: 1.1.4(vite@7.3.2(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1))
+      vite: 7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1)
+      vitefu: 1.1.4(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1))
       xxhash-wasm: 1.1.0
       yargs-parser: 22.0.0
       zod: 4.6.7
@@ -9678,7 +9678,7 @@ snapshots:
       lightningcss: 1.32.0
       yaml: 2.9.1
 
-  vite@7.3.2(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1):
+  vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1):
     dependencies:
       esbuild: 0.27.3
       fdir: 6.5.0(picomatch@4.0.7)
@@ -9712,9 +9712,9 @@ snapshots:
     optionalDependencies:
       vite: 6.4.3(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1)
 
-  vitefu@1.1.4(vite@7.3.2(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1)):
+  vitefu@1.1.4(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1)):
     optionalDependencies:
-      vite: 7.3.2(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1)
+      vite: 7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1)
 
   vitefu@1.1.4(vite@8.4.4(@types/node@26.6.12)(esbuild@0.27.3)(jiti@2.7.0)(yaml@2.9.1)):
     optionalDependencies:
