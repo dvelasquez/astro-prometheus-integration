@@ -37,8 +37,8 @@
 		"!dist/**/*.test.js.map"
 	],
 	"scripts": {
-		"dev": "tsup --watch",
-		"build": "tsup",
+		"dev": "tsdown --watch",
+		"build": "tsdown",
 		"test": "vitest"
 	},
 	"type": "module",
@@ -53,7 +53,8 @@
 	"devDependencies": {
 		"@prometheus-io/client": "0.16.1",
 		"parse-prometheus-text-format": "1.1.1",
-		"tsup": "9.0.0",
+		"tsdown": "0.23.11",
+		"typescript": "7.1.2",
 		"vitest": "5.1.2"
 	},
 	"repository": {

@@ -6,7 +6,7 @@
 	"scripts": {
 		"dev": "nodemon -w ../../packages/astro-opentelemetry-integration/dist -e js,mjs,cjs,json -w ./astro.config.mts --exec \"astro dev\"",
 		"start": "astro dev",
-		"build": "astro check && astro build",
+		"build": "astro sync && tsc --noEmit --runExternalCode && astro build",
 		"preview": "astro preview",
 		"astro": "astro",
 		"build:all": "pnpm --filter astro-opentelemetry-integration --filter otel-playground build",
@@ -36,10 +36,10 @@
 		"tailwindcss": "4.3.5"
 	},
 	"devDependencies": {
-		"@astrojs/check": "0.9.12",
+		"@astrojs/ts-content-mapper": "0.2.1",
 		"@playwright/test": "1.66.1",
 		"@types/node": "26.6.12",
 		"nodemon": "3.1.14",
-		"typescript": "5.9.3"
+		"typescript": "7.1.2"
 	}
 }

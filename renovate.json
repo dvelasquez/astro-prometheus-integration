@@ -17,7 +17,11 @@
 			"enabled": false
 		},
 		{
-			"description": "TypeScript 7 ships no compiler API: @astrojs/check supports only TypeScript 5 and 6, and tsup needs the API to emit declarations. Remove once both support TypeScript 7.",
+			"description": "The pinned Astro 5/6 playgrounds type-check with astro check (@astrojs/check + @astrojs/language-server), which needs the TypeScript 5/6 JavaScript compiler API that TypeScript 7 does not ship. The tsc + @astrojs/ts-content-mapper route used by the Astro 7 playgrounds fails there on astro/components/Font.astro (virtual:astro:assets/fonts/internal). Keep these two playgrounds on TypeScript below 7.",
+			"matchFileNames": [
+				"playgrounds/prometheus-astro5/package.json",
+				"playgrounds/prometheus-astro6/package.json"
+			],
 			"matchPackageNames": ["typescript"],
 			"allowedVersions": "<7"
 		}
