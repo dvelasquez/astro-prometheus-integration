@@ -1,5 +1,11 @@
 # astro-prometheus-node-integration
 
+## 3.0.1
+
+### Patch Changes
+
+- [#473](https://github.com/dvelasquez/astro-prometheus-integration/pull/473) [`1743df2`](https://github.com/dvelasquez/astro-prometheus-integration/commit/1743df2da7dc6e18ad80bfa8610a820612e435bd) Thanks [@dvelasquez](https://github.com/dvelasquez)! - Build with tsdown and TypeScript 7.1 instead of tsup. The public API and the `dist/` entry paths are unchanged. Internal modules are no longer inlined into every entry file: entries now import shared modules, and some type declarations live in hashed `.d.ts` chunks.
+
 ## 3.0.0
 
 ### Major Changes
