@@ -15,6 +15,8 @@ const observerCallbacks: Array<
 
 vi.mock("node:perf_hooks", () => {
 	class MockPerformanceObserver {
+		callback: (entries: PerformanceObserverEntryList) => void;
+
 		constructor(callback: (entries: PerformanceObserverEntryList) => void) {
 			this.callback = callback;
 			observerCallbacks.push(callback);
@@ -30,7 +32,15 @@ vi.mock("node:perf_hooks", () => {
 const createEntryList = (entries: ObservedEntry[]) =>
 	({
 		getEntries: () => entries,
-	}) as PerformanceObserverEntryList;
+	}) as unknown as PerformanceObserverEntryList;
+
+const getObserverCallback = () => {
+	const callback = observerCallbacks[0];
+	if (!callback) {
+		throw new Error("PerformanceObserver was not created");
+	}
+	return callback;
+};
 
 describe("initializeOutboundObserver", () => {
 	let registry: Registry;
@@ -65,7 +75,7 @@ describe("initializeOutboundObserver", () => {
 		});
 
 		expect(observerCallbacks).toHaveLength(1);
-		const [callback] = observerCallbacks;
+		const callback = getObserverCallback();
 
 		const resourceEntry = {
 			entryType: "resource",
@@ -117,7 +127,7 @@ describe("initializeOutboundObserver", () => {
 		});
 
 		expect(observerCallbacks).toHaveLength(1);
-		const [callback] = observerCallbacks;
+		const callback = getObserverCallback();
 
 		const resourceEntry = {
 			entryType: "resource",
@@ -142,7 +152,7 @@ describe("initializeOutboundObserver", () => {
 			initiatorType: "fetch",
 			responseStatus: 500,
 			method: "POST",
-		} as ObservedEntry;
+		} as unknown as ObservedEntry;
 
 		callback(createEntryList([resourceEntry]));
 
@@ -186,7 +196,7 @@ describe("initializeOutboundObserver", () => {
 		});
 
 		expect(observerCallbacks).toHaveLength(1);
-		const [callback] = observerCallbacks;
+		const callback = getObserverCallback();
 
 		const resourceEntry = {
 			entryType: "resource",

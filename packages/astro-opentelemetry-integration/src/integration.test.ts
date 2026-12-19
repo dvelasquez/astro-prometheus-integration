@@ -242,7 +242,7 @@ describe("integration", () => {
 					entrypoint: expect.any(URL),
 				});
 
-				const call = mockAddMiddleware.mock.calls[0][0];
+				const call = mockAddMiddleware.mock.calls[0]?.[0];
 				expect(call.entrypoint.href).toMatch(/middleware\/index\.js$/);
 			});
 
@@ -275,7 +275,7 @@ describe("integration", () => {
 						command: "build",
 					});
 
-					const viteConfig = mockUpdateConfig.mock.calls[0][0];
+					const viteConfig = mockUpdateConfig.mock.calls[0]?.[0];
 					generateBundle = viteConfig.vite.plugins[0].generateBundle;
 				});
 
@@ -321,7 +321,7 @@ describe("integration", () => {
 						command: "build",
 					});
 
-					const viteConfig = mockUpdateConfig.mock.calls[0][0];
+					const viteConfig = mockUpdateConfig.mock.calls[0]?.[0];
 					const generateBundleNew = viteConfig.vite.plugins[0].generateBundle;
 
 					const mockBundle = {

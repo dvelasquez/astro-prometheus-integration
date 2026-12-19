@@ -164,6 +164,7 @@ describe("integrationSchema", () => {
 					prometheusConfig: {
 						host: "0.0.0.0",
 						port: 9464,
+						withResourceConstantLabels: "/service/",
 					},
 				},
 			};

@@ -43,7 +43,8 @@
 	],
 	"scripts": {
 		"dev": "tsdown --watch",
-		"build": "tsdown",
+		"build": "tsc --noEmit && tsdown",
+		"typecheck": "tsc --noEmit",
 		"test": "vitest"
 	},
 	"type": "module",
