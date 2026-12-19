@@ -1,5 +1,4 @@
-import { defineConfig } from "tsup";
-import { peerDependencies } from "./package.json";
+import { defineConfig } from "tsdown";
 
 export default defineConfig((options) => {
 	const dev = !!options.watch;
@@ -7,13 +6,11 @@ export default defineConfig((options) => {
 		entry: ["src/**/*.(ts|js)", "!src/**/*.test.(ts|js)"],
 		format: ["esm"],
 		target: "node18",
-		bundle: true,
 		dts: true,
 		sourcemap: true,
 		clean: true,
-		splitting: false,
+		fixedExtension: false,
 		minify: !dev,
-		external: [...Object.keys(peerDependencies)],
 		tsconfig: "tsconfig.json",
 	};
 });

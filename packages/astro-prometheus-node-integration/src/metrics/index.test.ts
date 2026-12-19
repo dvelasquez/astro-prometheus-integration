@@ -1,5 +1,4 @@
 import { Registry } from "@prometheus-io/client";
-// @ts-expect-error: No types for parse-prometheus-text-format
 import parsePrometheusTextFormat from "parse-prometheus-text-format";
 import { beforeEach, describe, expect, it } from "vitest";
 import {

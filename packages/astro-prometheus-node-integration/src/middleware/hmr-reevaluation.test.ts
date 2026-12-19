@@ -39,6 +39,7 @@ describe.each([
 		globalThis.__PROMETHEUS_OPTIONS__ = {
 			metricsUrl: "/metrics",
 			registerContentType: "PROMETHEUS",
+			experimental: { useOptimizedTTLBMeasurement: false },
 			enabled: true,
 			standaloneMetrics: { enabled: false, port: 9090 },
 			collectDefaultMetricsConfig: prefix ? { prefix } : {},
@@ -77,6 +78,7 @@ describe("outbound observer re-evaluation after HMR", () => {
 		globalThis.__PROMETHEUS_OPTIONS__ = {
 			metricsUrl: "/metrics",
 			registerContentType: "PROMETHEUS",
+			experimental: { useOptimizedTTLBMeasurement: false },
 			enabled: true,
 			standaloneMetrics: { enabled: false, port: 9090 },
 			collectDefaultMetricsConfig: {},

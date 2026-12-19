@@ -1,3 +1,4 @@
+import type { APIContext } from "astro";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 describe("middleware/index", () => {
@@ -81,7 +82,7 @@ describe("middleware/index", () => {
 				hostname: "example.com",
 				toString: () => "https://example.com/test",
 			},
-		};
+		} as unknown as APIContext;
 
 		const mockResponse = new Response("test", { status: 200 });
 		const mockNext = vi.fn().mockResolvedValue(mockResponse);
@@ -152,7 +153,7 @@ describe("middleware/index", () => {
 				hostname: "example.com",
 				toString: () => "https://example.com/test",
 			},
-		};
+		} as unknown as APIContext;
 
 		const mockResponse = new Response("Not Found", { status: 404 });
 		const mockNext = vi.fn().mockResolvedValue(mockResponse);
@@ -223,7 +224,7 @@ describe("middleware/index", () => {
 				hostname: "example.com",
 				toString: () => "https://example.com/test",
 			},
-		};
+		} as unknown as APIContext;
 
 		const error = new Error("Request failed");
 		const mockNext = vi.fn().mockRejectedValue(error);

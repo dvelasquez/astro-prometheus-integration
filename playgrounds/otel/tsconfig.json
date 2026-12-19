@@ -5,5 +5,11 @@
 		"module": "node16",
 		"moduleResolution": "node16"
 	},
+	"contentMappers": [
+		{
+			"package": "@astrojs/ts-content-mapper",
+			"extensions": [".astro"]
+		}
+	],
 	"exclude": ["dist", "e2e", "node_modules", "playwright.config.ts"]
 }

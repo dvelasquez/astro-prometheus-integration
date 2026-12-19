@@ -105,7 +105,6 @@ describe("error-handling", () => {
 				.mocked(process.on)
 				.mock.calls.find(([event]) => event === "unhandledRejection")?.[1] as (
 				reason: unknown,
-				promise: Promise<unknown>,
 			) => void;
 
 			expect(unhandledRejectionHandler).toBeDefined();
@@ -139,7 +138,6 @@ describe("error-handling", () => {
 				.mocked(process.on)
 				.mock.calls.find(([event]) => event === "unhandledRejection")?.[1] as (
 				reason: unknown,
-				promise: Promise<unknown>,
 			) => void;
 
 			// Test with export error
@@ -171,7 +169,6 @@ describe("error-handling", () => {
 				.mocked(process.on)
 				.mock.calls.find(([event]) => event === "unhandledRejection")?.[1] as (
 				reason: unknown,
-				promise: Promise<unknown>,
 			) => void;
 
 			// Test with non-OTLP/export error
@@ -197,7 +194,6 @@ describe("error-handling", () => {
 				.mocked(process.on)
 				.mock.calls.find(([event]) => event === "uncaughtException")?.[1] as (
 				reason: unknown,
-				promise: Promise<unknown>,
 			) => void;
 
 			expect(uncaughtExceptionHandler).toBeDefined();
@@ -231,7 +227,6 @@ describe("error-handling", () => {
 				.mocked(process.on)
 				.mock.calls.find(([event]) => event === "uncaughtException")?.[1] as (
 				reason: unknown,
-				promise: Promise<unknown>,
 			) => void;
 
 			// Test with export error
@@ -263,7 +258,6 @@ describe("error-handling", () => {
 				.mocked(process.on)
 				.mock.calls.find(([event]) => event === "uncaughtException")?.[1] as (
 				reason: unknown,
-				promise: Promise<unknown>,
 			) => void;
 
 			// Test with non-OTLP/export error

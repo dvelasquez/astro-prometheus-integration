@@ -59,7 +59,7 @@ This is a pnpm monorepo with workspaces in `packages/*`, `playgrounds/*`, and `d
 
 **`packages/astro-opentelemetry-integration`** — A second published package (`astro-opentelemetry-integration`) providing OpenTelemetry tracing/metrics for Astro.
 
-Both packages are built with `tsup` (ESM only, targeting Node 18+), peer-depending on `astro` and `@astrojs/node`.
+Both packages are built with `tsdown` (ESM only, targeting Node 18+; declarations emitted by TypeScript 7.1 through its native API), peer-depending on `astro` and `@astrojs/node`.
 
 ### How astro-prometheus-node-integration works
 
