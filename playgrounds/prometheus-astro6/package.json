@@ -24,11 +24,11 @@
 	},
 	"dependencies": {
 		"@astrojs/node": "10.1.4",
-		"@tailwindcss/vite": "4.3.1",
+		"@tailwindcss/vite": "4.3.5",
 		"astro": "6.4.8",
 		"astro-prometheus-node-integration": "workspace:*",
 		"@prometheus-io/client": "0.16.1",
-		"tailwindcss": "4.3.1"
+		"tailwindcss": "4.3.5"
 	},
 	"devDependencies": {
 		"@astrojs/check": "0.9.9",
