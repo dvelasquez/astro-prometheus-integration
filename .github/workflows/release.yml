@@ -51,7 +51,7 @@ jobs:
       - name: Create Release Pull Request or Publish
         id: changesets
         if: ${{ github.event_name == 'push' }}
-        uses: changesets/action@v2.1.2
+        uses: changesets/action@v2.2.0
         with:
           version-script: pnpm run ci:version
           publish-script: pnpm run ci:publish
