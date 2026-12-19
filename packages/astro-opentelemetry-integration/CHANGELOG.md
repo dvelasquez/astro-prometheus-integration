@@ -1,5 +1,15 @@
 # astro-opentelemetry-integration
 
+## 0.3.0
+
+### Minor Changes
+
+- [#473](https://github.com/dvelasquez/astro-prometheus-integration/pull/473) [`1743df2`](https://github.com/dvelasquez/astro-prometheus-integration/commit/1743df2da7dc6e18ad80bfa8610a820612e435bd) Thanks [@dvelasquez](https://github.com/dvelasquez)! - Update the bundled OpenTelemetry dependencies. `@opentelemetry/resources` and `@opentelemetry/sdk-metrics` move to 3.2.0, `@opentelemetry/sdk-node` and the exporters move to 0.303.0, `@opentelemetry/auto-instrumentations-node` moves to 0.85.0, and `@opentelemetry/api` moves to 1.10.0. If your app imports OpenTelemetry packages directly and passes their objects to this integration, align those packages with these versions.
+
+### Patch Changes
+
+- [#473](https://github.com/dvelasquez/astro-prometheus-integration/pull/473) [`1743df2`](https://github.com/dvelasquez/astro-prometheus-integration/commit/1743df2da7dc6e18ad80bfa8610a820612e435bd) Thanks [@dvelasquez](https://github.com/dvelasquez)! - Build with tsdown and TypeScript 7.1 instead of tsup. The public API and the `dist/` entry paths are unchanged. Internal modules are no longer inlined into every entry file: entries now import shared modules, and some type declarations live in hashed `.d.ts` chunks.
+
 ## 0.2.2
 
 ### Patch Changes
