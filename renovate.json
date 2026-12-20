@@ -24,6 +24,18 @@
 			],
 			"matchPackageNames": ["typescript"],
 			"allowedVersions": "<7"
+		},
+		{
+			"description": "Astro 5 runs on Vite 6. A newer Vite in the pinned Astro 5 playground makes @tailwindcss/vite load a different Vite than Astro's own, and the build breaks.",
+			"matchFileNames": ["playgrounds/prometheus-astro5/package.json"],
+			"matchPackageNames": ["vite"],
+			"allowedVersions": "<7"
+		},
+		{
+			"description": "Astro 6 runs on Vite 7. Vite 8 (Rolldown) in the pinned Astro 6 playground breaks @tailwindcss/vite: 'Missing field tsconfigPaths on BindingViteResolvePluginConfig.resolveOptions'.",
+			"matchFileNames": ["playgrounds/prometheus-astro6/package.json"],
+			"matchPackageNames": ["vite"],
+			"allowedVersions": "<8"
 		}
 	],
 	"platformAutomerge": true,
