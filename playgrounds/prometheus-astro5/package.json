@@ -36,6 +36,6 @@
 		"@types/node": "26.6.12",
 		"nodemon": "3.1.14",
 		"typescript": "6.0.3",
-		"vite": "6.4.3"
+		"vite": "8.4.4"
 	}
 }

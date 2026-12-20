@@ -394,7 +394,7 @@ importers:
         version: 0.16.1
       '@tailwindcss/vite':
         specifier: 4.3.5
-        version: 4.3.5(vite@6.4.3(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.9.1))
+        version: 4.3.5(vite@8.4.4(@types/node@26.6.12)(esbuild@0.27.3)(jiti@2.7.0)(yaml@2.9.1))
       astro:
         specifier: 5.18.1
         version: 5.18.1(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.66.0)(supports-color@5.5.0)(typescript@6.0.3)(yaml@2.9.1)
@@ -421,8 +421,8 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
       vite:
-        specifier: 6.4.3
-        version: 6.4.3(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.9.1)
+        specifier: 8.4.4
+        version: 8.4.4(@types/node@26.6.12)(esbuild@0.27.3)(jiti@2.7.0)(yaml@2.9.1)
 
   playgrounds/prometheus-astro6:
     dependencies:
@@ -434,7 +434,7 @@ importers:
         version: 0.16.1
       '@tailwindcss/vite':
         specifier: 4.3.5
-        version: 4.3.5(vite@7.3.2(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.9.1))
+        version: 4.3.5(vite@8.4.4(@types/node@26.6.12)(esbuild@0.27.3)(jiti@2.7.0)(yaml@2.9.1))
       astro:
         specifier: 6.4.8
         version: 6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.66.0)(supports-color@5.5.0)(yaml@2.9.1)
@@ -461,8 +461,8 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
       vite:
-        specifier: 7.3.2
-        version: 7.3.2(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.9.1)
+        specifier: 8.4.4
+        version: 8.4.4(@types/node@26.6.12)(esbuild@0.27.3)(jiti@2.7.0)(yaml@2.9.1)
 
 packages:
 
@@ -6963,20 +6963,6 @@ snapshots:
       '@tailwindcss/oxide-wasm32-wasi': 4.3.5
       '@tailwindcss/oxide-win32-arm64-msvc': 4.3.5
       '@tailwindcss/oxide-win32-x64-msvc': 4.3.5
-
-  '@tailwindcss/vite@4.3.5(vite@6.4.3(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.9.1))':
-    dependencies:
-      '@tailwindcss/node': 4.3.5
-      '@tailwindcss/oxide': 4.3.5
-      tailwindcss: 4.3.5
-      vite: 6.4.3(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.9.1)
-
-  '@tailwindcss/vite@4.3.5(vite@7.3.2(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.9.1))':
-    dependencies:
-      '@tailwindcss/node': 4.3.5
-      '@tailwindcss/oxide': 4.3.5
-      tailwindcss: 4.3.5
-      vite: 7.3.2(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.9.1)
 
   '@tailwindcss/vite@4.3.5(vite@8.4.4(@types/node@26.6.12)(esbuild@0.27.3)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
