@@ -23,9 +23,9 @@
 		"test:e2e:build": "pnpm build:all && pnpm test:e2e:ci"
 	},
 	"dependencies": {
-		"@astrojs/node": "11.2.1",
+		"@astrojs/node": "11.2.2",
 		"@tailwindcss/vite": "4.3.5",
-		"astro": "7.5.2",
+		"astro": "7.5.3",
 		"astro-prometheus-node-integration": "workspace:*",
 		"@prometheus-io/client": "0.16.1",
 		"tailwindcss": "4.3.5"
