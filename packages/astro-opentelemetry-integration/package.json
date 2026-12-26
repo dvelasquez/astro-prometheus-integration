@@ -71,7 +71,7 @@
 		"@opentelemetry/semantic-conventions": "1.45.0"
 	},
 	"devDependencies": {
-		"tsdown": "0.23.12",
+		"tsdown": "0.23.13",
 		"typescript": "7.1.2",
 		"vitest": "5.1.2"
 	},
