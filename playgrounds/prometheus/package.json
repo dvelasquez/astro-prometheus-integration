@@ -34,7 +34,7 @@
 		"@astrojs/ts-content-mapper": "0.2.1",
 		"@playwright/test": "1.66.1",
 		"@types/node": "26.6.12",
-		"nodemon": "3.1.14",
+		"nodemon": "3.1.15",
 		"typescript": "7.1.2"
 	}
 }
